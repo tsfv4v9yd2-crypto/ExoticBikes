@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoX - Electric & Gas Bikes</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #0b0d0e; color: #eee; }
+        header { background: #1a1c1e; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ff4d4d; }
+        .logo { font-size: 28px; font-weight: 700; color: #ff4d4d; letter-spacing: 2px; }
+        .logo span { color: #fff; }
+        .ceo { font-size: 14px; color: #aaa; }
+        nav a { color: #ccc; margin: 0 15px; text-decoration: none; font-weight: 500; }
+        nav a:hover { color: #ff4d4d; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 30px 20px; }
+        .section-title { font-size: 32px; margin: 40px 0 20px; border-left: 6px solid #ff4d4d; padding-left: 15px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; }
+        .card { background: #1e2022; border-radius: 14px; padding: 15px; transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .card:hover { transform: translateY(-6px); border: 1px solid #ff4d4d; }
+        .card img { width: 100%; height: 160px; object-fit: cover; border-radius: 10px; background: #333; }
+        .card h3 { margin: 12px 0 6px; font-size: 20px; }
+        .card .price { color: #ff4d4d; font-weight: 700; font-size: 18px; }
+        .card .desc { color: #aaa; font-size: 14px; margin-bottom: 12px; }
+        .card .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn { background: #ff4d4d; color: #fff; border: none; padding: 8px 16px; border-radius: 30px; cursor: pointer; font-weight: 600; transition: 0.2s; flex: 1; min-width: 70px; }
+        .btn-outline { background: transparent; border: 1px solid #ff4d4d; color: #ff4d4d; }
+        .btn:hover { background: #e60000; transform: scale(1.02); }
+        .btn-outline:hover { background: #ff4d4d; color: #fff; }
+
+        /* MODAL */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 999; }
+        .modal { background: #1a1c1e; width: 500px; max-width: 95%; border-radius: 20px; padding: 30px; color: #eee; box-shadow: 0 20px 60px rgba(0,0,0,0.9); border: 1px solid #ff4d4d; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .modal h2 { margin-bottom: 20px; color: #ff4d4d; }
+        .modal .row { margin: 12px 0; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .modal label { flex: 1; min-width: 100px; }
+        .modal select, .modal input { background: #2a2c2e; border: 1px solid #444; color: #eee; padding: 8px 12px; border-radius: 8px; flex: 2; }
+        .modal .btn { width: 100%; margin-top: 15px; }
+        .loading-box { text-align: center; padding: 20px 0; display: none; }
+        .spinner { border: 6px solid #333; border-top: 6px solid #ff4d4d; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto 15px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .status-msg { color: #aaa; font-size: 14px; margin-top: 8px; min-height: 20px; }
+        .delivery-drivers { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+        .driver-btn { background: #2a2c2e; border: 1px solid #444; color: #eee; padding: 6px 14px; border-radius: 20px; cursor: pointer; }
+        .driver-btn.selected { border-color: #ff4d4d; background: #ff4d4d; color: #fff; }
+        .tip-group { display: flex; gap: 6px; flex-wrap: wrap; }
+        .tip-btn { background: #2a2c2e; border: 1px solid #444; padding: 4px 12px; border-radius: 12px; cursor: pointer; color: #eee; }
+        .tip-btn.selected { background: #ff4d4d; border-color: #ff4d4d; }
+        .final-msg { margin-top: 15px; padding: 12px; background: #0f1113; border-radius: 10px; border-left: 4px solid #ff4d4d; display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Moto<span>X</span></div>
+        <div class="ceo">CEO: Abood &nbsp;|&nbsp; Co-CEO: Clover</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">E-Bikes</a>
+            <a href="#">Gas Bikes</a>
+            <a href="#">Gear</a>
+            <a href="#">Hot Sellers</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="section-title">⚡ Hot Sellers</div>
+        <div class="grid" id="hotSellers"></div>
+
+        <div class="section-title">🔋 Electric Bikes</div>
+        <div class="grid" id="electricBikes"></div>
+
+        <div class="section-title">⛽ Gas Powered</div>
+        <div class="grid" id="gasBikes"></div>
+
+        <div class="section-title">🛡️ Protective Gear</div>
+        <div class="grid" id="gear"></div>
+
+        <div class="section-title">🚀 Coming Soon</div>
+        <div class="grid" id="comingSoon"></div>
+    </div>
+
+    <!-- PURCHASE MODAL -->
+    <div class="modal-overlay" id="purchaseModal">
+        <div class="modal">
+            <h2 id="modalTitle">Complete Purchase</h2>
+            <div id="modalContent">
+                <div class="row"><label>Item:</label><span id="itemName" style="color:#ff4d4d;">-</span></div>
+                <div class="row"><label>Price:</label><span id="itemPrice" style="color:#ff4d4d;">-</span></div>
+                <div class="row"><label>Delivery Driver:</label>
+                    <div class="delivery-drivers" id="driverGroup">
+                        <button class="driver-btn" data-driver="Ayush Express (Sharjah)">Ayush</button>
+                        <button class="driver-btn" data-driver="Sami Express (Dubai)">Sami</button>
+                        <button class="driver-btn" data-driver="Ameen Express (Ajman)">Ameen</button>
+                    </div>
+                </div>
+                <div class="row"><label>Tip:</label>
+                    <div class="tip-group" id="tipGroup">
+                        <button class="tip-btn" data-tip="5">5%</button>
+                        <button class="tip-btn" data-tip="10">10%</button>
+                        <button class="tip-btn" data-tip="15">15%</button>
+                        <button class="tip-btn" data-tip="20">20%</button>
+                        <button class="tip-btn" data-tip="25">25%</button>
+                        <button class="tip-btn" data-tip="30">30%</button>
+                    </div>
+                </div>
+                <div class="row"><label>Payment:</label>
+                    <select id="paymentMethod"><option>Cash</option><option>Card</option></select>
+                </div>
+                <button class="btn" id="confirmPurchase">Confirm Purchase</button>
+            </div>
+
+            <div class="loading-box" id="loadingBox">
+                <div class="spinner"></div>
+                <div class="status-msg" id="statusMsg">Preparing your package...</div>
+            </div>
+
+            <div class="final-msg" id="finalMsg"></div>
+        </div>
+    </div>
+
+    <script>
+        // ---- DATA ----
+        const products = {
+            hotSellers: [
+                { name: "Surron Light Bee X", price: 4999, img: "https://images.unsplash.com/photo-1631543187385-77f8c8b6a3a9?w=400&h=300&fit=crop", cat: "Electric" },
+                { name: "Talaria Sting R", price: 5499, img: "https://images.unsplash.com/photo-1558981806-ec527fa84ddf?w=400&h=300&fit=crop", cat: "Electric" },
+                { name: "Honda CRF450R", price: 9899, img: "https://images.unsplash.com/photo-1568772585406-800ea2ccb2c6?w=400&h=300&fit=crop", cat: "Gas" },
+                { name: "Fox Proframe Helmet", price: 289, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" }
+            ],
+            electricBikes: [
+                { name: "Surron Light Bee X", price: 4999, img: "https://images.unsplash.com/photo-1631543187385-77f8c8b6a3a9?w=400&h=300&fit=crop", cat: "Electric" },
+                { name: "Surron Ultra Bee", price: 6499, img: "https://images.unsplash.com/photo-1625663375960-2c6bb11a6db1?w=400&h=300&fit=crop", cat: "Electric" },
+                { name: "Talaria Sting R", price: 5499, img: "https://images.unsplash.com/photo-1558981806-ec527fa84ddf?w=400&h=300&fit=crop", cat: "Electric" },
+                { name: "Talaria XXX", price: 4599, img: "https://images.unsplash.com/photo-1558981806-ec527fa84ddf?w=400&h=300&fit=crop", cat: "Electric" },
+                { name: "Cake Kalk OR", price: 12999, img: "https://images.unsplash.com/photo-1590947132387-356df6335d96?w=400&h=300&fit=crop", cat: "Electric" },
+                { name: "Zero FXS", price: 11995, img: "https://images.unsplash.com/photo-1533576151537-4e4c7084d4d6?w=400&h=300&fit=crop", cat: "Electric" },
+                { name: "E Ride Pro SS", price: 3999, img: "https://images.unsplash.com/photo-1631543187385-77f8c8b6a3a9?w=400&h=300&fit=crop", cat: "Electric" },
+                { name: "Onyx RCR", price: 6499, img: "https://images.unsplash.com/photo-1625663375960-2c6bb11a6db1?w=400&h=300&fit=crop", cat: "Electric" },
+                { name: "Bultaco Brinco", price: 4999, img: "https://images.unsplash.com/photo-1558981806-ec527fa84ddf?w=400&h=300&fit=crop", cat: "Electric" }
+            ],
+            gasBikes: [
+                { name: "Honda CRF450R", price: 9899, img: "https://images.unsplash.com/photo-1568772585406-800ea2ccb2c6?w=400&h=300&fit=crop", cat: "Gas" },
+                { name: "Yamaha WR450F", price: 10499, img: "https://images.unsplash.com/photo-1571434011715-4661df51f8e6?w=400&h=300&fit=crop", cat: "Gas" },
+                { name: "KTM 450 SX-F", price: 10999, img: "https://images.unsplash.com/photo-1590947132387-356df6335d96?w=400&h=300&fit=crop", cat: "Gas" },
+                { name: "Kawasaki KX450", price: 9999, img: "https://images.unsplash.com/photo-1568772585406-800ea2ccb2c6?w=400&h=300&fit=crop", cat: "Gas" },
+                { name: "Suzuki RM-Z450", price: 9299, img: "https://images.unsplash.com/photo-1571434011715-4661df51f8e6?w=400&h=300&fit=crop", cat: "Gas" },
+                { name: "GasGas MC 450F", price: 10699, img: "https://images.unsplash.com/photo-1590947132387-356df6335d96?w=400&h=300&fit=crop", cat: "Gas" },
+                { name: "Beta 450 RR", price: 11299, img: "https://images.unsplash.com/photo-1568772585406-800ea2ccb2c6?w=400&h=300&fit=crop", cat: "Gas" }
+            ],
+            gear: [
+                { name: "Fox Proframe Helmet", price: 289, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" },
+                { name: "Alpinestars Tech 10 Boots", price: 699, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" },
+                { name: "Leatt Neck Brace", price: 499, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" },
+                { name: "Scott Prospect Goggles", price: 119, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" },
+                { name: "Troy Lee Designs Jersey", price: 79, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" },
+                { name: "O'Neal Element Pants", price: 139, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" },
+                { name: "100% Armega Goggles", price: 99, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" },
+                { name: "EVS Street Gloves", price: 39, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" }
+            ],
+            comingSoon: [
+                { name: "Zero FXE 2026", price: 14995, img: "https://images.unsplash.com/photo-1533576151537-4e4c7084d4d6?w=400&h=300&fit=crop", cat: "Electric" },
+                { name: "Surron Storm Bee", price: 8999, img: "https://images.unsplash.com/photo-1631543187385-77f8c8b6a3a9?w=400&h=300&fit=crop", cat: "Electric" },
+                { name: "Honda CRF450R 2026", price: 10999, img: "https://images.unsplash.com/photo-1568772585406-800ea2ccb2c6?w=400&h=300&fit=crop", cat: "Gas" },
+                { name: "KTM E-XC", price: 11999, img: "https://images.unsplash.com/photo-1590947132387-356df6335d96?w=400&h=300&fit=crop", cat: "Electric" }
+            ]
+        };
+
+        // ---- RENDER ----
+        function renderCards(containerId, items) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            items.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <img src="${item.img}" alt="${item.name}" loading="lazy">
+                    <h3>${item.name}</h3>
+                    <div class="price">$${item.price}</div>
+                    <div class="desc">${item.cat}</div>
+                    <div class="actions">
+                        <button class="btn btn-outline" onclick="addToCart('${item.name}', ${item.price}, '${item.img}')">Add to Cart</button>
+                        <button class="btn" onclick="directPurchase('${item.name}', ${item.price}, '${item.img}')">Buy Now</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        renderCards('hotSellers', products.hotSellers);
+        renderCards('electricBikes', products.electricBikes);
+        renderCards('gasBikes', products.gasBikes);
+        renderCards('gear', products.gear);
+        renderCards('comingSoon', products.comingSoon);
+
+        // ---- PURCHASE LOGIC ----
+        let selectedDriver = 'Ayush Express (Sharjah)';
+        let selectedTip = 10;
+        let currentItem = { name: '', price: 0, img: '' };
+
+        document.querySelectorAll('.driver-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.driver-btn').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedDriver = this.dataset.driver;
+            });
+        });
+        document.querySelectorAll('.tip-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.tip-btn').forEach(b => b.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedTip = parseInt(this.dataset.tip);
+            });
+        });
+        // default
+        document.querySelector('.driver-btn').classList.add('selected');
+        document.querySelector('.tip-btn[data-tip="10"]').classList.add('selected');
+
+        function openModal(name, price, img) {
+            currentItem = { name, price, img };
+            document.getElementById('itemName').textContent = name;
+            document.getElementById('itemPrice').textContent = '$' + price;
+            document.getElementById('purchaseModal').style.display = 'flex';
+            document.getElementById('modalContent').style.display = 'block';
+            document.getElementById('loadingBox').style.display = 'none';
+            document.getElementById('finalMsg').style.display = 'none';
+        }
+
+        function addToCart(name, price, img) {
+            alert(`"${name}" added to cart! (Cart not implemented in this demo)`);
+        }
+
+        function directPurchase(name, price, img) {
+            openModal(name, price, img);
+        }
+
+        document.getElementById('confirmPurchase').addEventListener('click', function() {
+            const name = currentItem.name;
+            const price = currentItem.price;
+            const tipAmount = Math.round(price * (selectedTip / 100));
+            const total = price + tipAmount;
+            const payment = document.getElementById('paymentMethod').value;
+
+            document.getElementById('modalContent').style.display = 'none';
+            document.getElementById('loadingBox').style.display = 'block';
+            const statusMsg = document.getElementById('statusMsg');
+            const finalMsg = document.getElementById('finalMsg');
+
+            const messages = [
+                'Preparing your package...',
+                'Delivery driver just took your package...',
+                'Delivery driver has reached your destination...'
+            ];
+            let step = 0;
+            const interval = setInterval(() => {
+                if (step < messages.length) {
+                    statusMsg.textContent = messages[step];
+                    step++;
+                } else {
+                    clearInterval(interval);
+                    document.getElementById('loadingBox').style.display = 'none';
+                    finalMsg.style.display = 'block';
+                    finalMsg.innerHTML = `
+                        <strong>Took $${total} from your ${payment} account.</strong><br>
+                        Now choose from: Ayush Express (Starts in Sharjah), Sami Express (Starts in Dubai), Ameen Express (Starts in Ajman).<br>
+                        <strong>Thank you for purchasing!</strong> We redeemed all of your vouchers and connected your bank account! Delivering with ${selectedDriver}.<br>
+                        <span style="color:#ff4d4d;font-size:18px;">Stole/scammed from your bank account: $${total}</span>
+                    `;
+                }
+            }, 10000); // 10s per message = 30s total
+        });
+
+        // close modal on background click
+        document.getElementById('purchaseModal').addEventListener('click', function(e) {
+            if (e.target === this) this.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
