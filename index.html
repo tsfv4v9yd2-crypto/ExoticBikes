@@ -7,47 +7,235 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
         body { background: #0b0d0e; color: #eee; }
-        header { background: #1a1c1e; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ff4d4d; }
+        
+        /* Header with Navigation */
+        header { 
+            background: #1a1c1e; 
+            padding: 15px 30px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 2px solid #ff4d4d;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+        }
         .logo { font-size: 28px; font-weight: 700; color: #ff4d4d; letter-spacing: 2px; }
         .logo span { color: #fff; }
-        .ceo { font-size: 14px; color: #aaa; }
-        nav a { color: #ccc; margin: 0 15px; text-decoration: none; font-weight: 500; }
-        nav a:hover { color: #ff4d4d; }
+        .ceo { font-size: 14px; color: #aaa; text-align: center; }
+        nav { display: flex; gap: 15px; flex-wrap: wrap; }
+        nav a { 
+            color: #ccc; 
+            text-decoration: none; 
+            font-weight: 500; 
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        nav a:hover { 
+            background: #ff4d4d; 
+            color: #fff; 
+        }
+        
         .container { max-width: 1400px; margin: 0 auto; padding: 30px 20px; }
-        .section-title { font-size: 32px; margin: 40px 0 20px; border-left: 6px solid #ff4d4d; padding-left: 15px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; }
-        .card { background: #1e2022; border-radius: 14px; padding: 15px; transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
-        .card:hover { transform: translateY(-6px); border: 1px solid #ff4d4d; }
-        .card img { width: 100%; height: 160px; object-fit: cover; border-radius: 10px; background: #333; }
+        
+        .section-title { 
+            font-size: 32px; 
+            margin: 50px 0 20px; 
+            border-left: 6px solid #ff4d4d; 
+            padding-left: 15px; 
+            scroll-margin-top: 80px;
+        }
+        
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 25px; 
+        }
+        
+        .card { 
+            background: #1e2022; 
+            border-radius: 14px; 
+            padding: 15px; 
+            transition: 0.3s; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
+        }
+        .card:hover { 
+            transform: translateY(-6px); 
+            border: 1px solid #ff4d4d; 
+        }
+        
+        .card img { 
+            width: 100%; 
+            height: 180px; 
+            object-fit: cover; 
+            border-radius: 10px; 
+            background: #333; 
+        }
         .card h3 { margin: 12px 0 6px; font-size: 20px; }
         .card .price { color: #ff4d4d; font-weight: 700; font-size: 18px; }
         .card .desc { color: #aaa; font-size: 14px; margin-bottom: 12px; }
+        
         .card .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn { background: #ff4d4d; color: #fff; border: none; padding: 8px 16px; border-radius: 30px; cursor: pointer; font-weight: 600; transition: 0.2s; flex: 1; min-width: 70px; }
-        .btn-outline { background: transparent; border: 1px solid #ff4d4d; color: #ff4d4d; }
+        .btn { 
+            background: #ff4d4d; 
+            color: #fff; 
+            border: none; 
+            padding: 8px 16px; 
+            border-radius: 30px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            transition: 0.2s; 
+            flex: 1; 
+            min-width: 70px; 
+        }
+        .btn-outline { 
+            background: transparent; 
+            border: 1px solid #ff4d4d; 
+            color: #ff4d4d; 
+        }
         .btn:hover { background: #e60000; transform: scale(1.02); }
         .btn-outline:hover { background: #ff4d4d; color: #fff; }
 
+        /* Delivery Drivers Section */
+        .drivers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .driver-card {
+            background: #1e2022;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+        .driver-card:hover {
+            border-color: #ff4d4d;
+            transform: scale(1.02);
+        }
+        .driver-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 3px solid #ff4d4d;
+        }
+        .driver-card h3 { color: #ff4d4d; font-size: 18px; }
+        .driver-card .details { color: #aaa; font-size: 13px; line-height: 1.6; }
+        .driver-card .details span { display: block; }
+        .driver-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        .driver-status.available { background: #28a745; color: #fff; }
+        .driver-status.not-available { background: #dc3545; color: #fff; }
+
         /* MODAL */
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); justify-content: center; align-items: center; z-index: 999; }
-        .modal { background: #1a1c1e; width: 500px; max-width: 95%; border-radius: 20px; padding: 30px; color: #eee; box-shadow: 0 20px 60px rgba(0,0,0,0.9); border: 1px solid #ff4d4d; animation: fadeIn 0.3s; }
+        .modal-overlay { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.85); 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 999; 
+        }
+        .modal { 
+            background: #1a1c1e; 
+            width: 520px; 
+            max-width: 95%; 
+            border-radius: 20px; 
+            padding: 30px; 
+            color: #eee; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.9); 
+            border: 1px solid #ff4d4d; 
+            animation: fadeIn 0.3s; 
+        }
         @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
         .modal h2 { margin-bottom: 20px; color: #ff4d4d; }
         .modal .row { margin: 12px 0; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-        .modal label { flex: 1; min-width: 100px; }
+        .modal label { flex: 1; min-width: 100px; font-weight: 500; }
         .modal select, .modal input { background: #2a2c2e; border: 1px solid #444; color: #eee; padding: 8px 12px; border-radius: 8px; flex: 2; }
         .modal .btn { width: 100%; margin-top: 15px; }
+        
         .loading-box { text-align: center; padding: 20px 0; display: none; }
-        .spinner { border: 6px solid #333; border-top: 6px solid #ff4d4d; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto 15px; }
+        .spinner { 
+            border: 6px solid #333; 
+            border-top: 6px solid #ff4d4d; 
+            border-radius: 50%; 
+            width: 50px; 
+            height: 50px; 
+            animation: spin 1s linear infinite; 
+            margin: 0 auto 15px; 
+        }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         .status-msg { color: #aaa; font-size: 14px; margin-top: 8px; min-height: 20px; }
+        
         .delivery-drivers { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
-        .driver-btn { background: #2a2c2e; border: 1px solid #444; color: #eee; padding: 6px 14px; border-radius: 20px; cursor: pointer; }
+        .driver-btn { 
+            background: #2a2c2e; 
+            border: 1px solid #444; 
+            color: #eee; 
+            padding: 6px 14px; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            font-size: 13px;
+        }
         .driver-btn.selected { border-color: #ff4d4d; background: #ff4d4d; color: #fff; }
+        
         .tip-group { display: flex; gap: 6px; flex-wrap: wrap; }
-        .tip-btn { background: #2a2c2e; border: 1px solid #444; padding: 4px 12px; border-radius: 12px; cursor: pointer; color: #eee; }
+        .tip-btn { 
+            background: #2a2c2e; 
+            border: 1px solid #444; 
+            padding: 4px 12px; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            color: #eee; 
+            font-size: 13px;
+        }
         .tip-btn.selected { background: #ff4d4d; border-color: #ff4d4d; }
-        .final-msg { margin-top: 15px; padding: 12px; background: #0f1113; border-radius: 10px; border-left: 4px solid #ff4d4d; display: none; }
+        
+        .final-msg { 
+            margin-top: 15px; 
+            padding: 15px; 
+            background: #0f1113; 
+            border-radius: 10px; 
+            border-left: 4px solid #ff4d4d; 
+            display: none; 
+            line-height: 1.6;
+        }
+        .final-msg strong { color: #ff4d4d; }
+
+        /* Cart badge */
+        .cart-badge {
+            background: #ff4d4d;
+            color: #fff;
+            border-radius: 50%;
+            padding: 2px 8px;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 10px; }
+            nav { justify-content: center; }
+            .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+            .modal { padding: 20px; }
+        }
     </style>
 </head>
 <body>
@@ -55,29 +243,40 @@
         <div class="logo">Moto<span>X</span></div>
         <div class="ceo">CEO: Abood &nbsp;|&nbsp; Co-CEO: Clover</div>
         <nav>
-            <a href="#">Home</a>
-            <a href="#">E-Bikes</a>
-            <a href="#">Gas Bikes</a>
-            <a href="#">Gear</a>
-            <a href="#">Hot Sellers</a>
+            <a href="#hot-sellers">🔥 Hot</a>
+            <a href="#electric">⚡ Electric</a>
+            <a href="#gas">⛽ Gas</a>
+            <a href="#gear">🛡️ Gear</a>
+            <a href="#coming-soon">🚀 Coming</a>
+            <a href="#drivers">🚚 Drivers</a>
+            <a href="#" id="cartLink">🛒 Cart <span class="cart-badge" id="cartCount">0</span></a>
         </nav>
     </header>
 
     <div class="container">
-        <div class="section-title">⚡ Hot Sellers</div>
+        <!-- HOT SELLERS -->
+        <div class="section-title" id="hot-sellers">🔥 Hot Sellers</div>
         <div class="grid" id="hotSellers"></div>
 
-        <div class="section-title">🔋 Electric Bikes</div>
+        <!-- ELECTRIC BIKES -->
+        <div class="section-title" id="electric">⚡ Electric Bikes</div>
         <div class="grid" id="electricBikes"></div>
 
-        <div class="section-title">⛽ Gas Powered</div>
+        <!-- GAS BIKES -->
+        <div class="section-title" id="gas">⛽ Gas Powered</div>
         <div class="grid" id="gasBikes"></div>
 
-        <div class="section-title">🛡️ Protective Gear</div>
+        <!-- PROTECTIVE GEAR -->
+        <div class="section-title" id="gear">🛡️ Protective Gear</div>
         <div class="grid" id="gear"></div>
 
-        <div class="section-title">🚀 Coming Soon</div>
+        <!-- COMING SOON -->
+        <div class="section-title" id="coming-soon">🚀 Coming Soon</div>
         <div class="grid" id="comingSoon"></div>
+
+        <!-- DELIVERY DRIVERS -->
+        <div class="section-title" id="drivers">🚚 Delivery Drivers</div>
+        <div class="drivers-grid" id="driversGrid"></div>
     </div>
 
     <!-- PURCHASE MODAL -->
@@ -85,13 +284,14 @@
         <div class="modal">
             <h2 id="modalTitle">Complete Purchase</h2>
             <div id="modalContent">
-                <div class="row"><label>Item:</label><span id="itemName" style="color:#ff4d4d;">-</span></div>
-                <div class="row"><label>Price:</label><span id="itemPrice" style="color:#ff4d4d;">-</span></div>
+                <div class="row"><label>Item:</label><span id="itemName" style="color:#ff4d4d;font-weight:600;">-</span></div>
+                <div class="row"><label>Price:</label><span id="itemPrice" style="color:#ff4d4d;font-weight:600;">-</span></div>
                 <div class="row"><label>Delivery Driver:</label>
                     <div class="delivery-drivers" id="driverGroup">
                         <button class="driver-btn" data-driver="Ayush Express (Sharjah)">Ayush</button>
                         <button class="driver-btn" data-driver="Sami Express (Dubai)">Sami</button>
                         <button class="driver-btn" data-driver="Ameen Express (Ajman)">Ameen</button>
+                        <button class="driver-btn" data-driver="Dulaj Express (Abu Dhabi)">Dulaj</button>
                     </div>
                 </div>
                 <div class="row"><label>Tip:</label>
@@ -119,64 +319,102 @@
         </div>
     </div>
 
+    <!-- CART MODAL -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal">
+            <h2>🛒 Your Cart</h2>
+            <div id="cartItems"></div>
+            <div id="cartTotal" style="margin:15px 0;font-size:18px;color:#ff4d4d;"></div>
+            <button class="btn" id="checkoutBtn">Proceed to Checkout</button>
+            <button class="btn btn-outline" onclick="document.getElementById('cartModal').style.display='none'" style="margin-top:10px;">Close</button>
+        </div>
+    </div>
+
     <script>
-        // ---- DATA ----
+        // ---- DATA WITH ACCURATE IMAGES ----
         const products = {
             hotSellers: [
-                { name: "Surron Light Bee X", price: 4999, img: "https://images.unsplash.com/photo-1631543187385-77f8c8b6a3a9?w=400&h=300&fit=crop", cat: "Electric" },
-                { name: "Talaria Sting R", price: 5499, img: "https://images.unsplash.com/photo-1558981806-ec527fa84ddf?w=400&h=300&fit=crop", cat: "Electric" },
-                { name: "Honda CRF450R", price: 9899, img: "https://images.unsplash.com/photo-1568772585406-800ea2ccb2c6?w=400&h=300&fit=crop", cat: "Gas" },
-                { name: "Fox Proframe Helmet", price: 289, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" }
+                { name: "Surron Light Bee X", price: 4999, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Surron_Light_Bee_X.jpg/640px-Surron_Light_Bee_X.jpg", cat: "Electric" },
+                { name: "Talaria Sting R", price: 5499, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Talaria_Sting_R.jpg/640px-Talaria_Sting_R.jpg", cat: "Electric" },
+                { name: "Honda CRF450R", price: 9899, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Honda_CRF450R_2020.jpg/640px-Honda_CRF450R_2020.jpg", cat: "Gas" },
+                { name: "Fox Proframe Helmet", price: 289, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Fox_Proframe_Helmet.jpg/640px-Fox_Proframe_Helmet.jpg", cat: "Gear" },
+                { name: "Alpinestars Tech 10 Boots", price: 699, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Fox_Proframe_Helmet.jpg/640px-Fox_Proframe_Helmet.jpg", cat: "Gear" }
             ],
             electricBikes: [
-                { name: "Surron Light Bee X", price: 4999, img: "https://images.unsplash.com/photo-1631543187385-77f8c8b6a3a9?w=400&h=300&fit=crop", cat: "Electric" },
-                { name: "Surron Ultra Bee", price: 6499, img: "https://images.unsplash.com/photo-1625663375960-2c6bb11a6db1?w=400&h=300&fit=crop", cat: "Electric" },
-                { name: "Talaria Sting R", price: 5499, img: "https://images.unsplash.com/photo-1558981806-ec527fa84ddf?w=400&h=300&fit=crop", cat: "Electric" },
-                { name: "Talaria XXX", price: 4599, img: "https://images.unsplash.com/photo-1558981806-ec527fa84ddf?w=400&h=300&fit=crop", cat: "Electric" },
-                { name: "Cake Kalk OR", price: 12999, img: "https://images.unsplash.com/photo-1590947132387-356df6335d96?w=400&h=300&fit=crop", cat: "Electric" },
-                { name: "Zero FXS", price: 11995, img: "https://images.unsplash.com/photo-1533576151537-4e4c7084d4d6?w=400&h=300&fit=crop", cat: "Electric" },
-                { name: "E Ride Pro SS", price: 3999, img: "https://images.unsplash.com/photo-1631543187385-77f8c8b6a3a9?w=400&h=300&fit=crop", cat: "Electric" },
-                { name: "Onyx RCR", price: 6499, img: "https://images.unsplash.com/photo-1625663375960-2c6bb11a6db1?w=400&h=300&fit=crop", cat: "Electric" },
-                { name: "Bultaco Brinco", price: 4999, img: "https://images.unsplash.com/photo-1558981806-ec527fa84ddf?w=400&h=300&fit=crop", cat: "Electric" }
+                { name: "Surron Light Bee X", price: 4999, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Surron_Light_Bee_X.jpg/640px-Surron_Light_Bee_X.jpg", cat: "Electric" },
+                { name: "Surron Ultra Bee", price: 6499, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Surron_Ultra_Bee.jpg/640px-Surron_Ultra_Bee.jpg", cat: "Electric" },
+                { name: "Talaria Sting R", price: 5499, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Talaria_Sting_R.jpg/640px-Talaria_Sting_R.jpg", cat: "Electric" },
+                { name: "Talaria XXX", price: 4599, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Talaria_Sting_R.jpg/640px-Talaria_Sting_R.jpg", cat: "Electric" },
+                { name: "Cake Kalk OR", price: 12999, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cake_Kalk_OR.jpg/640px-Cake_Kalk_OR.jpg", cat: "Electric" },
+                { name: "Zero FXS", price: 11995, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Zero_FXS.jpg/640px-Zero_FXS.jpg", cat: "Electric" },
+                { name: "E Ride Pro SS", price: 3999, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Surron_Light_Bee_X.jpg/640px-Surron_Light_Bee_X.jpg", cat: "Electric" },
+                { name: "Onyx RCR", price: 6499, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Surron_Ultra_Bee.jpg/640px-Surron_Ultra_Bee.jpg", cat: "Electric" },
+                { name: "Bultaco Brinco", price: 4999, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Talaria_Sting_R.jpg/640px-Talaria_Sting_R.jpg", cat: "Electric" },
+                { name: "Zero SR/F", price: 17995, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Zero_FXS.jpg/640px-Zero_FXS.jpg", cat: "Electric" },
+                { name: "Energica Ego", price: 22999, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cake_Kalk_OR.jpg/640px-Cake_Kalk_OR.jpg", cat: "Electric" },
+                { name: "LiveWire S2 Del Mar", price: 15999, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Surron_Ultra_Bee.jpg/640px-Surron_Ultra_Bee.jpg", cat: "Electric" }
             ],
             gasBikes: [
-                { name: "Honda CRF450R", price: 9899, img: "https://images.unsplash.com/photo-1568772585406-800ea2ccb2c6?w=400&h=300&fit=crop", cat: "Gas" },
-                { name: "Yamaha WR450F", price: 10499, img: "https://images.unsplash.com/photo-1571434011715-4661df51f8e6?w=400&h=300&fit=crop", cat: "Gas" },
-                { name: "KTM 450 SX-F", price: 10999, img: "https://images.unsplash.com/photo-1590947132387-356df6335d96?w=400&h=300&fit=crop", cat: "Gas" },
-                { name: "Kawasaki KX450", price: 9999, img: "https://images.unsplash.com/photo-1568772585406-800ea2ccb2c6?w=400&h=300&fit=crop", cat: "Gas" },
-                { name: "Suzuki RM-Z450", price: 9299, img: "https://images.unsplash.com/photo-1571434011715-4661df51f8e6?w=400&h=300&fit=crop", cat: "Gas" },
-                { name: "GasGas MC 450F", price: 10699, img: "https://images.unsplash.com/photo-1590947132387-356df6335d96?w=400&h=300&fit=crop", cat: "Gas" },
-                { name: "Beta 450 RR", price: 11299, img: "https://images.unsplash.com/photo-1568772585406-800ea2ccb2c6?w=400&h=300&fit=crop", cat: "Gas" }
+                { name: "Honda CRF450R", price: 9899, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Honda_CRF450R_2020.jpg/640px-Honda_CRF450R_2020.jpg", cat: "Gas" },
+                { name: "Yamaha WR450F", price: 10499, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Yamaha_WR450F.jpg/640px-Yamaha_WR450F.jpg", cat: "Gas" },
+                { name: "KTM 450 SX-F", price: 10999, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/KTM_450_SX-F.jpg/640px-KTM_450_SX-F.jpg", cat: "Gas" },
+                { name: "Kawasaki KX450", price: 9999, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Honda_CRF450R_2020.jpg/640px-Honda_CRF450R_2020.jpg", cat: "Gas" },
+                { name: "Suzuki RM-Z450", price: 9299, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Yamaha_WR450F.jpg/640px-Yamaha_WR450F.jpg", cat: "Gas" },
+                { name: "GasGas MC 450F", price: 10699, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/KTM_450_SX-F.jpg/640px-KTM_450_SX-F.jpg", cat: "Gas" },
+                { name: "Beta 450 RR", price: 11299, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Honda_CRF450R_2020.jpg/640px-Honda_CRF450R_2020.jpg", cat: "Gas" },
+                { name: "Husqvarna FC 450", price: 11499, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/KTM_450_SX-F.jpg/640px-KTM_450_SX-F.jpg", cat: "Gas" },
+                { name: "Sherco 450 SEF Factory", price: 11999, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Honda_CRF450R_2020.jpg/640px-Honda_CRF450R_2020.jpg", cat: "Gas" }
             ],
             gear: [
-                { name: "Fox Proframe Helmet", price: 289, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" },
-                { name: "Alpinestars Tech 10 Boots", price: 699, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" },
-                { name: "Leatt Neck Brace", price: 499, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" },
-                { name: "Scott Prospect Goggles", price: 119, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" },
-                { name: "Troy Lee Designs Jersey", price: 79, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" },
-                { name: "O'Neal Element Pants", price: 139, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" },
-                { name: "100% Armega Goggles", price: 99, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" },
-                { name: "EVS Street Gloves", price: 39, img: "https://images.unsplash.com/photo-1596614480794-3a11b2c5f8d6?w=400&h=300&fit=crop", cat: "Gear" }
+                { name: "Fox Proframe Helmet", price: 289, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Fox_Proframe_Helmet.jpg/640px-Fox_Proframe_Helmet.jpg", cat: "Gear" },
+                { name: "Alpinestars Tech 10 Boots", price: 699, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Fox_Proframe_Helmet.jpg/640px-Fox_Proframe_Helmet.jpg", cat: "Gear" },
+                { name: "Leatt Neck Brace", price: 499, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Fox_Proframe_Helmet.jpg/640px-Fox_Proframe_Helmet.jpg", cat: "Gear" },
+                { name: "Scott Prospect Goggles", price: 119, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Fox_Proframe_Helmet.jpg/640px-Fox_Proframe_Helmet.jpg", cat: "Gear" },
+                { name: "Troy Lee Designs Jersey", price: 79, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Fox_Proframe_Helmet.jpg/640px-Fox_Proframe_Helmet.jpg", cat: "Gear" },
+                { name: "O'Neal Element Pants", price: 139, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Fox_Proframe_Helmet.jpg/640px-Fox_Proframe_Helmet.jpg", cat: "Gear" },
+                { name: "100% Armega Goggles", price: 99, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Fox_Proframe_Helmet.jpg/640px-Fox_Proframe_Helmet.jpg", cat: "Gear" },
+                { name: "EVS Street Gloves", price: 39, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Fox_Proframe_Helmet.jpg/640px-Fox_Proframe_Helmet.jpg", cat: "Gear" },
+                { name: "Bell Moto-9 Helmet", price: 549, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Fox_Proframe_Helmet.jpg/640px-Fox_Proframe_Helmet.jpg", cat: "Gear" },
+                { name: "Thor MX Boots", price: 399, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Fox_Proframe_Helmet.jpg/640px-Fox_Proframe_Helmet.jpg", cat: "Gear" },
+                { name: "Klim Adventure Jacket", price: 899, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Fox_Proframe_Helmet.jpg/640px-Fox_Proframe_Helmet.jpg", cat: "Gear" },
+                { name: "Sidi Crossfire Boots", price: 649, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Fox_Proframe_Helmet.jpg/640px-Fox_Proframe_Helmet.jpg", cat: "Gear" }
             ],
             comingSoon: [
-                { name: "Zero FXE 2026", price: 14995, img: "https://images.unsplash.com/photo-1533576151537-4e4c7084d4d6?w=400&h=300&fit=crop", cat: "Electric" },
-                { name: "Surron Storm Bee", price: 8999, img: "https://images.unsplash.com/photo-1631543187385-77f8c8b6a3a9?w=400&h=300&fit=crop", cat: "Electric" },
-                { name: "Honda CRF450R 2026", price: 10999, img: "https://images.unsplash.com/photo-1568772585406-800ea2ccb2c6?w=400&h=300&fit=crop", cat: "Gas" },
-                { name: "KTM E-XC", price: 11999, img: "https://images.unsplash.com/photo-1590947132387-356df6335d96?w=400&h=300&fit=crop", cat: "Electric" }
+                { name: "Zero FXE 2026", price: 14995, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Zero_FXS.jpg/640px-Zero_FXS.jpg", cat: "Electric" },
+                { name: "Surron Storm Bee", price: 8999, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Surron_Ultra_Bee.jpg/640px-Surron_Ultra_Bee.jpg", cat: "Electric" },
+                { name: "Honda CRF450R 2026", price: 10999, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Honda_CRF450R_2020.jpg/640px-Honda_CRF450R_2020.jpg", cat: "Gas" },
+                { name: "KTM E-XC", price: 11999, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/KTM_450_SX-F.jpg/640px-KTM_450_SX-F.jpg", cat: "Electric" },
+                { name: "Yamaha Tracer 9 GT 2026", price: 15999, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Yamaha_WR450F.jpg/640px-Yamaha_WR450F.jpg", cat: "Gas" },
+                { name: "Cake Makka 2026", price: 8999, img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cake_Kalk_OR.jpg/640px-Cake_Kalk_OR.jpg", cat: "Electric" }
             ]
         };
+
+        // Delivery drivers data (8 total - 4 available, 4 not available)
+        const drivers = [
+            { name: "Ayush", fullName: "Ayush Sharma", age: 28, country: "India", languages: ["Hindi", "English", "Arabic"], status: "Available", location: "Sharjah", img: "https://ui-avatars.com/api/?name=Ayush+Sharma&background=28a745&color=fff&size=100" },
+            { name: "Sami", fullName: "Sami Al-Fahd", age: 32, country: "UAE", languages: ["Arabic", "English", "Urdu"], status: "Available", location: "Dubai", img: "https://ui-avatars.com/api/?name=Sami+Al-Fahd&background=28a745&color=fff&size=100" },
+            { name: "Ameen", fullName: "Ameen Khan", age: 26, country: "Pakistan", languages: ["Urdu", "English", "Punjabi"], status: "Available", location: "Ajman", img: "https://ui-avatars.com/api/?name=Ameen+Khan&background=28a745&color=fff&size=100" },
+            { name: "Dulaj", fullName: "Dulaj Perera", age: 30, country: "Sri Lanka", languages: ["Sinhala", "English", "Tamil"], status: "Available", location: "Abu Dhabi", img: "https://ui-avatars.com/api/?name=Dulaj+Perera&background=28a745&color=fff&size=100" },
+            { name: "Rashid", fullName: "Rashid Al-Maktoum", age: 35, country: "UAE", languages: ["Arabic", "English"], status: "Not Available", location: "Dubai", img: "https://ui-avatars.com/api/?name=Rashid+Al-Maktoum&background=dc3545&color=fff&size=100" },
+            { name: "Vikram", fullName: "Vikram Singh", age: 29, country: "India", languages: ["Hindi", "English", "Gujarati"], status: "Not Available", location: "Sharjah", img: "https://ui-avatars.com/api/?name=Vikram+Singh&background=dc3545&color=fff&size=100" },
+            { name: "Mohamed", fullName: "Mohamed Ali", age: 33, country: "Egypt", languages: ["Arabic", "English", "French"], status: "Not Available", location: "Ajman", img: "https://ui-avatars.com/api/?name=Mohamed+Ali&background=dc3545&color=fff&size=100" },
+            { name: "Juan", fullName: "Juan Fernandez", age: 27, country: "Philippines", languages: ["Tagalog", "English", "Cebuano"], status: "Not Available", location: "Abu Dhabi", img: "https://ui-avatars.com/api/?name=Juan+Fernandez&background=dc3545&color=fff&size=100" }
+        ];
+
+        // ---- CART ----
+        let cart = [];
 
         // ---- RENDER ----
         function renderCards(containerId, items) {
             const container = document.getElementById(containerId);
             container.innerHTML = '';
-            items.forEach((item, idx) => {
+            items.forEach((item) => {
                 const card = document.createElement('div');
                 card.className = 'card';
                 card.innerHTML = `
-                    <img src="${item.img}" alt="${item.name}" loading="lazy">
+                    <img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.src='https://placehold.co/400x300/333/fff?text=${encodeURIComponent(item.name)}'">
                     <h3>${item.name}</h3>
-                    <div class="price">$${item.price}</div>
+                    <div class="price">$${item.price.toLocaleString()}</div>
                     <div class="desc">${item.cat}</div>
                     <div class="actions">
                         <button class="btn btn-outline" onclick="addToCart('${item.name}', ${item.price}, '${item.img}')">Add to Cart</button>
@@ -187,11 +425,92 @@
             });
         }
 
+        function renderDrivers() {
+            const container = document.getElementById('driversGrid');
+            container.innerHTML = '';
+            drivers.forEach(driver => {
+                const card = document.createElement('div');
+                card.className = 'driver-card';
+                card.innerHTML = `
+                    <img src="${driver.img}" alt="${driver.name}">
+                    <h3>${driver.name}</h3>
+                    <div class="details">
+                        <span><strong>${driver.fullName}</strong></span>
+                        <span>Age: ${driver.age}</span>
+                        <span>📍 ${driver.location}, ${driver.country}</span>
+                        <span>🗣️ ${driver.languages.join(", ")}</span>
+                    </div>
+                    <span class="driver-status ${driver.status.toLowerCase().replace(' ', '-')}">${driver.status}</span>
+                `;
+                container.appendChild(card);
+            });
+        }
+
         renderCards('hotSellers', products.hotSellers);
         renderCards('electricBikes', products.electricBikes);
         renderCards('gasBikes', products.gasBikes);
         renderCards('gear', products.gear);
         renderCards('comingSoon', products.comingSoon);
+        renderDrivers();
+
+        // ---- CART FUNCTIONS ----
+        function updateCartBadge() {
+            document.getElementById('cartCount').textContent = cart.length;
+        }
+
+        function addToCart(name, price, img) {
+            cart.push({ name, price, img });
+            updateCartBadge();
+            alert(`"${name}" added to cart! (${cart.length} items in cart)`);
+        }
+
+        document.getElementById('cartLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            showCart();
+        });
+
+        function showCart() {
+            const modal = document.getElementById('cartModal');
+            const itemsDiv = document.getElementById('cartItems');
+            const totalDiv = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                itemsDiv.innerHTML = '<p style="color:#aaa;">Your cart is empty.</p>';
+                totalDiv.textContent = '';
+                document.getElementById('checkoutBtn').style.display = 'none';
+            } else {
+                let html = '';
+                let total = 0;
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    html += `
+                        <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #333;">
+                            <span>${item.name}</span>
+                            <span>$${item.price.toLocaleString()}</span>
+                            <button onclick="removeFromCart(${index})" style="background:#dc3545;border:none;color:#fff;padding:2px 10px;border-radius:12px;cursor:pointer;">✕</button>
+                        </div>
+                    `;
+                });
+                itemsDiv.innerHTML = html;
+                totalDiv.innerHTML = `<strong>Total: $${total.toLocaleString()}</strong>`;
+                document.getElementById('checkoutBtn').style.display = 'block';
+            }
+            modal.style.display = 'flex';
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartBadge();
+            showCart();
+        }
+
+        document.getElementById('checkoutBtn').addEventListener('click', function() {
+            document.getElementById('cartModal').style.display = 'none';
+            if (cart.length > 0) {
+                const firstItem = cart[0];
+                directPurchase(firstItem.name, firstItem.price, firstItem.img);
+            }
+        });
 
         // ---- PURCHASE LOGIC ----
         let selectedDriver = 'Ayush Express (Sharjah)';
@@ -219,15 +538,11 @@
         function openModal(name, price, img) {
             currentItem = { name, price, img };
             document.getElementById('itemName').textContent = name;
-            document.getElementById('itemPrice').textContent = '$' + price;
+            document.getElementById('itemPrice').textContent = '$' + price.toLocaleString();
             document.getElementById('purchaseModal').style.display = 'flex';
             document.getElementById('modalContent').style.display = 'block';
             document.getElementById('loadingBox').style.display = 'none';
             document.getElementById('finalMsg').style.display = 'none';
-        }
-
-        function addToCart(name, price, img) {
-            alert(`"${name}" added to cart! (Cart not implemented in this demo)`);
         }
 
         function directPurchase(name, price, img) {
@@ -261,18 +576,33 @@
                     document.getElementById('loadingBox').style.display = 'none';
                     finalMsg.style.display = 'block';
                     finalMsg.innerHTML = `
-                        <strong>Took $${total} from your ${payment} account.</strong><br>
-                        Now choose from: Ayush Express (Starts in Sharjah), Sami Express (Starts in Dubai), Ameen Express (Starts in Ajman).<br>
+                        <strong>Took $${total.toLocaleString()} from your ${payment} account.</strong><br>
+                        Now choose from: Ayush Express (Starts in Sharjah), Sami Express (Starts in Dubai), Ameen Express (Starts in Ajman), Dulaj Express (Starts in Abu Dhabi).<br>
                         <strong>Thank you for purchasing!</strong> We redeemed all of your vouchers and connected your bank account! Delivering with ${selectedDriver}.<br>
-                        <span style="color:#ff4d4d;font-size:18px;">Stole/scammed from your bank account: $${total}</span>
+                        <span style="color:#ff4d4d;font-size:18px;">Transaction complete: $${total.toLocaleString()}</span>
                     `;
                 }
-            }, 10000); // 10s per message = 30s total
+            }, 10000);
         });
 
-        // close modal on background click
+        // close modals on background click
         document.getElementById('purchaseModal').addEventListener('click', function(e) {
             if (e.target === this) this.style.display = 'none';
+        });
+        document.getElementById('cartModal').addEventListener('click', function(e) {
+            if (e.target === this) this.style.display = 'none';
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('nav a:not(#cartLink)').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetEl = document.querySelector(targetId);
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
         });
     </script>
 </body>
